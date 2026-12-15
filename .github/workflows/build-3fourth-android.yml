@@ -1,0 +1,32 @@
+name: Build 3fourth Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Android preview APK with Expo EAS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package.json
+
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm install
+
+      - name: Build APK with Expo EAS
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          npx eas-cli build --platform android --profile preview --non-interactive --wait
