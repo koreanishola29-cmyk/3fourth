@@ -198,8 +198,8 @@ export default function App() {
 
       {tab==="Plans" && <View>
         <Text style={styles.kicker}>STUDENT ACCESS</Text><Text style={styles.headingSmall}>Choose your plan</Text>
-        <Text style={styles.sub}>Your account includes a free starter allowance. Paid access will be enabled after secure payment verification is connected.</Text>
-        <View style={styles.card}><Text style={styles.rowTitle}>Free access</Text><Text style={styles.headingSmall}>30 questions</Text><Text style={styles.rowSub}>Starter practice allowance per student account.</Text></View>
+        <Text style={styles.sub}>The planned starter allowance is 30 questions. Account-based usage tracking and paid access still need to be connected and tested.</Text>
+        <View style={styles.card}><Text style={styles.rowTitle}>Free access</Text><Text style={styles.headingSmall}>30 questions</Text><Text style={styles.rowSub}>Planned allowance; not enforced in this build yet.</Text></View>
         <View style={styles.card}><Text style={styles.rowTitle}>8-day access</Text><Text style={styles.headingSmall}>₦500</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
         <View style={styles.card}><Text style={styles.rowTitle}>30-day access</Text><Text style={styles.headingSmall}>₦2,000</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
         <View style={styles.card}><Text style={styles.rowTitle}>365-day access</Text><Text style={styles.headingSmall}>₦8,000</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
