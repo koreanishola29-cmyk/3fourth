@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "3fourth",
+    "slug": "3fourth",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "threefourth",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.threefourth.jamb"
+    },
+    "android": {
+      "package": "com.threefourth.jamb",
+      "adaptiveIcon": {
+        "backgroundColor": "#17251d"
+      }
+    },
+    "splash": {
+      "backgroundColor": "#101914"
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
