@@ -18,9 +18,6 @@
     },
     "splash": {
       "backgroundColor": "#101914"
-    },
-    "plugins": [
-      "expo-status-bar"
-    ]
+    }
   }
 }
