@@ -7,6 +7,7 @@ import {
 import { StatusBar as ExpoStatusBar } from "expo-status-bar";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
+import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
 
 type Subject = { id: string; name: string; is_compulsory?: boolean };
 type Question = {
@@ -160,7 +161,7 @@ export default function App() {
         <Text style={styles.headingSmall}>Welcome back{session.user.user_metadata?.full_name ? ", "+session.user.user_metadata.full_name.split(" ")[0] : ""}.</Text>
         <Text style={styles.sub}>Every focused session brings you closer to your goal.</Text>
         <View style={styles.welcomeArt}>
-          <Text style={styles.artEmoji}>📚  🎒  📖</Text>
+          <StudentsIllustration />
           <Text style={styles.artTitle}>Learn together. Grow together.</Text>
           <Text style={styles.artSub}>A friendly place for curious minds.</Text>
         </View>
@@ -217,6 +218,30 @@ export default function App() {
     </ScrollView>
     <View style={styles.tabs}>{(["Home","Practice","Progress","Novel","Plans"] as Tab[]).map(t=><Pressable key={t} onPress={()=>setTab(t)} style={styles.tab}><Text style={[styles.tabText,tab===t&&styles.tabActive]}>{t}</Text></Pressable>)}</View>
   </SafeAreaView>;
+}
+
+function StudentsIllustration() {
+  return <Svg width="100%" height={150} viewBox="0 0 320 160">
+    <Circle cx="160" cy="82" r="75" fill="#385342" opacity="0.65"/>
+    <Path d="M45 135 Q58 112 86 110 Q113 112 126 145 L126 153 L43 153Z" fill="#d4a66f"/>
+    <Path d="M190 145 Q203 110 232 108 Q264 111 278 153 L190 153Z" fill="#8fae82"/>
+    <Circle cx="86" cy="58" r="27" fill="#9b6245"/>
+    <Path d="M60 55 Q57 22 86 25 Q112 24 113 54 Q100 38 85 42 Q72 39 60 55Z" fill="#25231e"/>
+    <Circle cx="77" cy="59" r="2.5" fill="#201b18"/><Circle cx="96" cy="59" r="2.5" fill="#201b18"/>
+    <Path d="M76 72 Q86 84 98 71" stroke="#4c2a22" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Circle cx="232" cy="57" r="27" fill="#75452f"/>
+    <Path d="M206 53 Q206 26 232 27 Q259 27 259 55 Q248 40 232 41 Q217 40 206 53Z" fill="#171b19"/>
+    <Circle cx="223" cy="58" r="2.5" fill="#1b1715"/><Circle cx="242" cy="58" r="2.5" fill="#1b1715"/>
+    <Path d="M220 71 Q232 85 245 70" stroke="#3d211c" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Path d="M62 111 Q86 91 111 111 L126 153 L46 153Z" fill="#c58b55"/>
+    <Path d="M208 109 Q232 91 256 110 L278 153 L190 153Z" fill="#9dbb8e"/>
+    <Rect x="54" y="105" width="43" height="32" rx="4" fill="#f0dfb5" stroke="#b99763" strokeWidth="2" transform="rotate(-10 75 121)"/>
+    <Line x1="75" y1="109" x2="78" y2="135" stroke="#b99763" strokeWidth="1.5"/>
+    <Rect x="228" y="105" width="43" height="32" rx="4" fill="#e8d5a8" stroke="#b99763" strokeWidth="2" transform="rotate(9 249 121)"/>
+    <Line x1="249" y1="108" x2="246" y2="135" stroke="#b99763" strokeWidth="1.5"/>
+    <Path d="M118 83 Q130 68 139 80 M181 80 Q191 67 202 81" stroke="#e6d4a9" strokeWidth="3" fill="none" strokeLinecap="round"/>
+    <Path d="M145 31 Q160 17 175 31" stroke="#d8b779" strokeWidth="3" fill="none" strokeLinecap="round"/>
+  </Svg>;
 }
 
 function Section({title,note}:{title:string;note:string}) { return <View style={styles.section}><Text style={styles.sectionTitle}>{title}</Text><Text style={styles.rowSub}>{note}</Text></View>; }
