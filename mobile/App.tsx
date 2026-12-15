@@ -15,7 +15,7 @@ type Question = {
   explanation: string | null; exam_year: number | null;
   source_type?: string | null; source_label?: string | null;
 };
-type Tab = "Home" | "Practice" | "Progress" | "Novel";
+type Tab = "Home" | "Practice" | "Progress" | "Novel" | "Plans";
 type ExamSession = { id: string; score: number | null; total_questions: number; status: string; submitted_at: string | null; created_at: string };
 
 const C = { bg:"#101914", panel:"#19251e", panel2:"#202f26", line:"#34463a", text:"#f1f5ed", muted:"#a8b7aa", green:"#a8c68d", greenDark:"#294333", gold:"#d8b779", danger:"#d88d7f" };
@@ -196,6 +196,16 @@ export default function App() {
         {history.filter(x=>x.status==="submitted").length===0?<View style={styles.card}><Text style={styles.rowTitle}>No completed sessions yet</Text><Text style={styles.rowSub}>Complete a practice session and your results will appear here.</Text></View>:history.filter(x=>x.status==="submitted").map(x=><View key={x.id} style={styles.historyRow}><View style={{flex:1}}><Text style={styles.rowTitle}>{x.total_questions} questions</Text><Text style={styles.rowSub}>{new Date(x.submitted_at ?? x.created_at).toLocaleDateString()}</Text></View><Text style={styles.score}>{x.score ?? 0}%</Text></View>)}
       </View>}
 
+      {tab==="Plans" && <View>
+        <Text style={styles.kicker}>STUDENT ACCESS</Text><Text style={styles.headingSmall}>Choose your plan</Text>
+        <Text style={styles.sub}>Your account includes a free starter allowance. Paid access will be enabled after secure payment verification is connected.</Text>
+        <View style={styles.card}><Text style={styles.rowTitle}>Free access</Text><Text style={styles.headingSmall}>30 questions</Text><Text style={styles.rowSub}>Starter practice allowance per student account.</Text></View>
+        <View style={styles.card}><Text style={styles.rowTitle}>8-day access</Text><Text style={styles.headingSmall}>₦500</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
+        <View style={styles.card}><Text style={styles.rowTitle}>30-day access</Text><Text style={styles.headingSmall}>₦2,000</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
+        <View style={styles.card}><Text style={styles.rowTitle}>365-day access</Text><Text style={styles.headingSmall}>₦8,000</Text><Text style={styles.rowSub}>Subscription plan discussed for 3FOURTH.</Text></View>
+        <View style={styles.notice}><Text style={{color:C.gold,lineHeight:19}}>Payments are not active yet. No payment will be collected or access granted from this screen until a verified payment provider and server-side confirmation are configured.</Text></View>
+      </View>}
+
       {tab==="Novel" && <View>
         <Text style={styles.kicker}>3FOURTH READING ROOM</Text><Text style={styles.headingSmall}>Wounds to Wings</Text>
         <Text style={styles.sub}>A Journey of Reclamation and Rise · 2027 UTME reading room</Text>
@@ -205,7 +215,7 @@ export default function App() {
         </View>
       </View>}
     </ScrollView>
-    <View style={styles.tabs}>{(["Home","Practice","Progress","Novel"] as Tab[]).map(t=><Pressable key={t} onPress={()=>setTab(t)} style={styles.tab}><Text style={[styles.tabText,tab===t&&styles.tabActive]}>{t}</Text></Pressable>)}</View>
+    <View style={styles.tabs}>{(["Home","Practice","Progress","Novel","Plans"] as Tab[]).map(t=><Pressable key={t} onPress={()=>setTab(t)} style={styles.tab}><Text style={[styles.tabText,tab===t&&styles.tabActive]}>{t}</Text></Pressable>)}</View>
   </SafeAreaView>;
 }
 
