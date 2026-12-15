@@ -38,6 +38,8 @@ export default function App() {
   const [answers,setAnswers] = useState<Record<string,string>>({});
   const [examId,setExamId] = useState<string|null>(null);
   const [examBusy,setExamBusy] = useState(false);
+  const [remainingSeconds,setRemainingSeconds] = useState(0);
+  const [finishing,setFinishing] = useState(false);
   const [examDone,setExamDone] = useState(false);
   const [history,setHistory] = useState<ExamSession[]>([]);
   const [notice,setNotice] = useState("");
@@ -93,25 +95,19 @@ export default function App() {
     }).select("id").single();
     if (started.error) { setExamBusy(false); Alert.alert("Could not start practice",started.error.message); return; }
     setSelectedSubject(subject); setQuestions(qs); setQuestionIndex(0);
-    setAnswers({}); setChosen(null); setExamId(started.data.id); setExamDone(false);
+    setAnswers({}); setChosen(null); setExamId(started.data.id); setExamDone(false); setFinishing(false); setRemainingSeconds(qs.length * 60);
     setTab("Practice"); setExamBusy(false);
   }
 
   const current = questions[questionIndex];
   const options = useMemo(() => current ? Object.entries(current.options ?? {}).sort(([a],[b]) => a.localeCompare(b)) : [], [current]);
 
-  async function saveAnswer() {
-    if (!current || !chosen || !examId || !supabase) return;
-    const next = {...answers,[current.id]:chosen};
-    setAnswers(next);
-    if (questionIndex < questions.length - 1) {
-      setQuestionIndex(questionIndex+1);
-      setChosen(next[questions[questionIndex+1]?.id] ?? null);
-      return;
-    }
-    const correct = questions.filter(q => next[q.id] === q.correct_option).length;
-    const rows = questions.filter(q => next[q.id]).map(q => ({
-      session_id:examId, question_id:q.id, selected_option:next[q.id], is_correct:next[q.id] === q.correct_option
+  async function submitExam(finalAnswers: Record<string,string>) {
+    if (!examId || !supabase || finishing) return;
+    setFinishing(true);
+    const correct = questions.filter(q => finalAnswers[q.id] === q.correct_option).length;
+    const rows = questions.filter(q => finalAnswers[q.id]).map(q => ({
+      session_id:examId, question_id:q.id, selected_option:finalAnswers[q.id], is_correct:finalAnswers[q.id] === q.correct_option
     }));
     const answerInsert = rows.length ? await supabase.from("exam_answers").insert(rows) : {error:null};
     const update = await supabase.from("exam_sessions").update({
@@ -122,14 +118,27 @@ export default function App() {
       Alert.alert("Progress could not be saved",answerInsert.error?.message ?? update.error?.message ?? "Please try again.");
     }
     setExamDone(true);
+    setFinishing(false);
     await loadDashboard();
+  }
+
+  async function saveAnswer() {
+    if (!current || !chosen || !examId || !supabase || finishing) return;
+    const next = {...answers,[current.id]:chosen};
+    setAnswers(next);
+    if (questionIndex < questions.length - 1) {
+      setQuestionIndex(questionIndex+1);
+      setChosen(next[questions[questionIndex+1]?.id] ?? null);
+      return;
+    }
+    await submitExam(next);
   }
 
   async function leavePractice() {
     if (examId && supabase && !examDone) {
       await supabase.from("exam_sessions").update({status:"abandoned"}).eq("id",examId);
     }
-    setQuestions([]); setExamId(null); setExamDone(false); setTab("Home");
+    setQuestions([]); setExamId(null); setExamDone(false); setRemainingSeconds(0); setFinishing(false); setTab("Home");
   }
 
   if (loading) return <SafeAreaView style={styles.center}><ActivityIndicator color={C.green}/></SafeAreaView>;
@@ -180,7 +189,7 @@ export default function App() {
           {questions.map((q,i)=><View key={q.id} style={styles.reviewRow}><Text style={styles.rowTitle}>{i+1}. {q.question_text}</Text><Text style={styles.rowSub}>Correct answer: {q.correct_option} · Your answer: {answers[q.id] ?? "Skipped"}</Text>{q.explanation?<Text style={styles.explanation}>{q.explanation}</Text>:null}</View>)}
           <Action title="Back to home" onPress={leavePractice}/>
         </View> : current ? <View>
-          <View style={styles.questionHeader}><Text style={styles.kicker}>{selectedSubject?.name} · {current.topic ?? "Practice"}</Text><Text style={styles.rowSub}>{questionIndex+1} of {questions.length}</Text></View>
+          <View style={styles.questionHeader}><Text style={styles.kicker}>{selectedSubject?.name} · {current.topic ?? "Practice"}</Text><Text style={styles.rowSub}>{questionIndex+1} of {questions.length} · {Math.floor(remainingSeconds/60)}:{String(remainingSeconds%60).padStart(2,"0")} left</Text></View>
           <View style={styles.progressTrack}><View style={[styles.progressFill,{width:((questionIndex+1)/questions.length*100)+"%"}]}/></View>
           <View style={styles.card}>
             <Text style={styles.question}>{current.question_text}</Text>
