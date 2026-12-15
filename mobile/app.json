@@ -18,6 +18,12 @@
     },
     "splash": {
       "backgroundColor": "#101914"
+    },
+    "owner": "kaytron90s-team",
+    "extra": {
+      "eas": {
+        "projectId": "e873213f-fd57-4c45-a3d4-20a8a0e62c6c"
+      }
     }
   }
 }
